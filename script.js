@@ -10,3 +10,15 @@ const windSpeed = document.getElementById("windSpeed");
 const errorMessage = document.getElementById("errorMessage");
 
 searchButton.addEventListener("click", searchWeather);
+
+function searchWeather() {
+
+    const city = cityInput.value.trim();
+
+    if (city === "") {
+        errorMessage.textContent = "Please enter a city name.";
+        return;
+    }
+
+    console.log(city);
+}
