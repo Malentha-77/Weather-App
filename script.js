@@ -9,17 +9,19 @@ const windSpeed = document.getElementById("windSpeed");
 
 const errorMessage = document.getElementById("errorMessage");
 
+const weatherDisplay = document.getElementById("weatherDisplay");
+
 searchButton.addEventListener("click", searchWeather);
 
 async function searchWeather() {
 
     const city = cityInput.value.trim();
 
-    if (city === "") {
-        errorMessage.textContent = "Please enter a city name.";
-        return;
-    }
-
+    if (!data.results || data.results.length === 0) {
+    errorMessage.textContent = "City not found. Please try another city.";
+    weatherDisplay.style.display = "none";
+    return;
+}
     const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
 
     try {
@@ -32,6 +34,8 @@ async function searchWeather() {
         }
 
         const location = data.results[0];
+        errorMessage.textContent = "";
+        weatherDisplay.style.display = "block";
 
         console.log(location);
 
@@ -47,7 +51,7 @@ async function searchWeather() {
 
         cityName.textContent = location.name;
         temperature.textContent = `Temperature: ${current.temperature_2m}°C`;
-        description.textContent = `Feels like: ${current.apparent_temperature}°C`;
+        description.textContent = getWeatherDescription(current.weather_code);
         humidity.textContent = `Humidity: ${current.relative_humidity_2m}%`;
         windSpeed.textContent = `Wind speed: ${current.wind_speed_10m} km/h`;
 
