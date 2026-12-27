@@ -13,23 +13,30 @@ const weatherDisplay = document.getElementById("weatherDisplay");
 
 searchButton.addEventListener("click", searchWeather);
 
+cityInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        searchWeather();
+    }
+});
+
 async function searchWeather() {
 
     const city = cityInput.value.trim();
 
-    if (!data.results || data.results.length === 0) {
-    errorMessage.textContent = "City not found. Please try another city.";
-    weatherDisplay.style.display = "none";
-    return;
-}
+    if (city === "") {
+        errorMessage.textContent = "Please enter a city name.";
+        return;
+    }
+
     const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
 
     try {
         const response = await fetch(url);
         const data = await response.json();
 
-        if (!data.results) {
-            errorMessage.textContent = "City not found.";
+        if (!data.results || data.results.length === 0) {
+            errorMessage.textContent = "City not found. Please try another city.";
+            weatherDisplay.style.display = "none";
             return;
         }
 
