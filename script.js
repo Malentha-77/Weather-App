@@ -35,6 +35,22 @@ async function searchWeather() {
 
         console.log(location);
 
+        const latitude = location.latitude;
+        const longitude = location.longitude;
+
+        const weatherURL = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code`;
+
+        const weatherResponse = await fetch(weatherURL);
+        const weatherData = await weatherResponse.json();
+
+        const current = weatherData.current;
+
+        cityName.textContent = location.name;
+        temperature.textContent = `Temperature: ${current.temperature_2m}°C`;
+        description.textContent = `Feels like: ${current.apparent_temperature}°C`;
+        humidity.textContent = `Humidity: ${current.relative_humidity_2m}%`;
+        windSpeed.textContent = `Wind speed: ${current.wind_speed_10m} km/h`;
+
     } catch (error) {
         errorMessage.textContent = "Something went wrong. Please try again.";
     }
