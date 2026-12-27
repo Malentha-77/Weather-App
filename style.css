@@ -76,3 +76,10 @@ button:hover {
         margin-bottom: 10px;
     }
 }
+#weatherDisplay {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #f4f8fb;
+    border-radius: 8px;
+}
