@@ -22,6 +22,8 @@ cityInput.addEventListener("keydown", function(event) {
 async function searchWeather() {
 
     const city = cityInput.value.trim();
+    errorMessage.textContent = "";
+    weatherDisplay.style.display = "none";
 
     if (city === "") {
         errorMessage.textContent = "Please enter a city name.";
@@ -32,6 +34,9 @@ async function searchWeather() {
 
     try {
         const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error("Location could not be retrieved.");
+        }
         const data = await response.json();
 
         if (!data.results || data.results.length === 0) {
@@ -42,9 +47,6 @@ async function searchWeather() {
 
         const location = data.results[0];
         errorMessage.textContent = "";
-        weatherDisplay.style.display = "block";
-
-        console.log(location);
 
         const latitude = location.latitude;
         const longitude = location.longitude;
@@ -52,10 +54,14 @@ async function searchWeather() {
         const weatherURL = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code`;
 
         const weatherResponse = await fetch(weatherURL);
+        if (!weatherResponse.ok) {
+            throw new Error("Weather data could not be retrieved.");
+        }
         const weatherData = await weatherResponse.json();
 
         const current = weatherData.current;
 
+        weatherDisplay.style.display = "block";
         cityName.textContent = location.name;
         temperature.textContent = `Temperature: ${current.temperature_2m}°C`;
         description.textContent = getWeatherDescription(current.weather_code);
